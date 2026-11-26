@@ -1,4 +1,17 @@
-# FixLang Homebrew Tap
+# Anhdd Kuro Homebrew Tap
+
+## tiny assets
+
+Offline image compression, a floating drop zone, and automatic screenshot folder watching. Apple Silicon, macOS 13 or later.
+
+```sh
+brew install --cask anhdd-kuro/tap/tiny-assets
+```
+
+Releases: [tiny assets](https://github.com/anhdd-kuro/tiny-png/releases).
+The app is ad-hoc signed and not notarized. macOS may require approval in System Settings before first launch. The cask does not bypass Gatekeeper or grant permissions.
+
+## FixLang
 
 This tap distributes the Apple Silicon FixLang macOS app from its public
 GitHub Releases. Its cask is generated only after the sync workflow has
