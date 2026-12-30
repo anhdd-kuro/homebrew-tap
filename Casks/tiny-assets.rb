@@ -1,6 +1,12 @@
 cask "tiny-assets" do
-  version "0.1.10"
-  sha256 "cd2d9f69686b0520281a45145747be4e4dc787fe08edd59291846812e629ccf1"
+  on_sonoma :or_older do
+    version "0.1.10"
+    sha256 "cd2d9f69686b0520281a45145747be4e4dc787fe08edd59291846812e629ccf1"
+  end
+  on_sequoia :or_newer do
+    version "0.2.0"
+    sha256 "a7838c0e4d68a4b8931a95088ec3c161d9ea790c470fc704f6172ab56254f7a3"
+  end
 
   url "https://github.com/anhdd-kuro/tiny-assets/releases/download/v#{version}/tiny-assets-#{version}-macos-arm64.zip"
   name "Tiny Assets"
@@ -13,6 +19,7 @@ cask "tiny-assets" do
   app "Tiny Assets.app"
 
   caveats <<~EOS
+    If upgrading from 0.1.x to 0.2.0, re-enter S3 credentials in Settings if you use S3.
     Tiny Assets is ad-hoc signed and is not Apple-notarized.
     macOS may require approval in System Settings before first launch.
     Homebrew does not bypass Gatekeeper or grant app permissions.

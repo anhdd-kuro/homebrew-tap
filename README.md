@@ -2,7 +2,7 @@
 
 ## Tiny Assets
 
-Offline image compression, a floating drop zone, and automatic screenshot folder watching. Apple Silicon, macOS 13 or later.
+Offline image compression, a floating drop zone, and automatic screenshot folder watching. Apple Silicon with macOS 15 or later gets the native Blood release. macOS 13 and 14 retain version 0.1.10.
 
 ```sh
 brew install --cask anhdd-kuro/tap/tiny-assets
@@ -10,7 +10,7 @@ brew install --cask anhdd-kuro/tap/tiny-assets
 
 If Homebrew requests trust for this third-party cask, run `brew trust --cask anhdd-kuro/tap/tiny-assets`, then retry installation. Trusting the whole tap is not required.
 
-Releases: [Tiny Assets](https://github.com/anhdd-kuro/tiny-png/releases).
+Releases: [Tiny Assets](https://github.com/anhdd-kuro/tiny-assets/releases).
 The app is ad-hoc signed and not notarized. macOS may require approval in System Settings before first launch. The cask does not bypass Gatekeeper or grant permissions.
 
 ## FixLang
