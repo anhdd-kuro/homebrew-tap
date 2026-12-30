@@ -1,11 +1,11 @@
 cask "tiny-assets" do
-  version "0.1.8"
-  sha256 "f54052fcf6905b0225d93068727494e55018134ac69504544ac548dc6b096801"
+  version "0.1.9"
+  sha256 "e35cc8efec0b372c69eca12bb5ccaf2979387eb488bd25d2c83516ac359d1c32"
 
-  url "https://github.com/anhdd-kuro/tiny-png/releases/download/v#{version}/tiny-assets-#{version}-macos-arm64.zip"
+  url "https://github.com/anhdd-kuro/tiny-assets/releases/download/v#{version}/tiny-assets-#{version}-macos-arm64.zip"
   name "Tiny Assets"
   desc "Offline image compression and screenshot automation"
-  homepage "https://github.com/anhdd-kuro/tiny-png"
+  homepage "https://github.com/anhdd-kuro/tiny-assets"
 
   depends_on arch: :arm64
   depends_on macos: :ventura
