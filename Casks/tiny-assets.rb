@@ -4,8 +4,8 @@ cask "tiny-assets" do
     sha256 "cd2d9f69686b0520281a45145747be4e4dc787fe08edd59291846812e629ccf1"
   end
   on_sequoia :or_newer do
-    version "0.2.1"
-    sha256 "d7834899ae2527bd379b088422c5a01ff0a5f3c7cc583964105b9dd4ed7be942"
+    version "0.2.2"
+    sha256 "5d3843c6eb9b050e7131a2136a4a67fa70bb854f1bfb8d61d22a14a5ea0c1005"
   end
 
   url "https://github.com/anhdd-kuro/tiny-assets/releases/download/v#{version}/tiny-assets-#{version}-macos-arm64.zip"
