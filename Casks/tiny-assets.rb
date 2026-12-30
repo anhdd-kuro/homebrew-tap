@@ -1,6 +1,6 @@
 cask "tiny-assets" do
-  version "0.1.9"
-  sha256 "e35cc8efec0b372c69eca12bb5ccaf2979387eb488bd25d2c83516ac359d1c32"
+  version "0.1.10"
+  sha256 "cd2d9f69686b0520281a45145747be4e4dc787fe08edd59291846812e629ccf1"
 
   url "https://github.com/anhdd-kuro/tiny-assets/releases/download/v#{version}/tiny-assets-#{version}-macos-arm64.zip"
   name "Tiny Assets"
