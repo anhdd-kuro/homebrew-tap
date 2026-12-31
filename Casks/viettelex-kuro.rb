@@ -1,6 +1,6 @@
 cask "viettelex-kuro" do
-  version "2.0.4-kuro.2"
-  sha256 "b696a42961b9ea3bc12281d729533b61dd949d0738d8a51e8528155e198ebc82"
+  version "2.0.4-kuro.3"
+  sha256 "80ed3bf33e3e2f27fa94f81b060437de9c6affb3b61b680ec467d47b62aa20b2"
 
   url "https://github.com/anhdd-kuro/VietTelex/releases/download/v#{version}/VietTelex-#{version}-arm64.zip"
   name "VietTelex Kuro"
