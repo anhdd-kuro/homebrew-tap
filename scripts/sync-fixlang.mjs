@@ -140,7 +140,9 @@ export function parseLiteralCaskVersion(cask) {
  * @returns {string}
  */
 export function renderCask(version, digest) {
-  parseStableVersion(version);
+  // Keep older generated casks byte-identical so the first native upgrade
+  // passes parseLiteralCaskVersion's strict contract check.
+  const macOS = compareStableVersions(version, "0.40.0") >= 0 ? "macos: :sequoia" : ":macos";
   if (typeof digest !== "string" || !SHA256.test(digest)) {
     throw new Error("Invalid lowercase SHA-256 digest");
   }
@@ -155,7 +157,7 @@ export function renderCask(version, digest) {
   homepage "https://github.com/anhdd-kuro/fix-lang"
 
   depends_on arch: :arm64
-  depends_on :macos
+  depends_on ${macOS}
 
   app "FixLang.app"
 

@@ -209,11 +209,23 @@ test("parseChecksumManifest rejects duplicate, absent, malformed, and wrong-file
   }
 });
 
+test("the Electron cask can upgrade to the macOS 15 native app", () => {
+  const electron = renderCask("0.38.0", DIGEST);
+  assert.match(electron, /^  depends_on :macos$/m);
+  const decision = decideCaskSync({
+    existingCask: electron,
+    release: { version: "0.40.0", digest: DIGEST },
+  });
+  assert.equal(decision.kind, "update");
+  assert.match(decision.cask, /^  depends_on macos: :sequoia$/m);
+  assert.equal(parseLiteralCaskVersion(decision.cask), "0.40.0");
+});
+
 test("renderCask emits the fixed safe arm64 cask contract", () => {
   const cask = renderCask("1.2.3", DIGEST);
   assert.equal(
     cask,
-    `cask "fixlang" do\n  version "1.2.3"\n  sha256 "${DIGEST}"\n\n  url "https://github.com/anhdd-kuro/fix-lang/releases/download/v#{version}/FixLang-#{version}-arm64.dmg"\n  name "FixLang"\n  desc "AI-powered writing correction for selected text"\n  homepage "https://github.com/anhdd-kuro/fix-lang"\n\n  depends_on arch: :arm64\n  depends_on :macos\n\n  app "FixLang.app"\n\n  caveats do\n    unsigned_accessibility\n    <<~EOS\n      FixLang is currently unsigned. If macOS blocks an app you downloaded\n      from this trusted release, run:\n\n        xattr -dr com.apple.quarantine "/Applications/FixLang.app"\n    EOS\n  end\nend\n`,
+    `cask "fixlang" do\n  version "1.2.3"\n  sha256 "${DIGEST}"\n\n  url "https://github.com/anhdd-kuro/fix-lang/releases/download/v#{version}/FixLang-#{version}-arm64.dmg"\n  name "FixLang"\n  desc "AI-powered writing correction for selected text"\n  homepage "https://github.com/anhdd-kuro/fix-lang"\n\n  depends_on arch: :arm64\n  depends_on macos: :sequoia\n\n  app "FixLang.app"\n\n  caveats do\n    unsigned_accessibility\n    <<~EOS\n      FixLang is currently unsigned. If macOS blocks an app you downloaded\n      from this trusted release, run:\n\n        xattr -dr com.apple.quarantine "/Applications/FixLang.app"\n    EOS\n  end\nend\n`,
   );
 });
 
