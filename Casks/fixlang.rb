@@ -1,6 +1,6 @@
 cask "fixlang" do
-  version "0.40.1"
-  sha256 "103feeb62e6d057da976198c07bf3842a37fe76da405900a7f887fea1f56be7d"
+  version "0.40.2"
+  sha256 "fb323d97cf514da49dbc9868e7acfe645b7a1feebb23c38b7e71e2e67cf2a46b"
 
   url "https://github.com/anhdd-kuro/fix-lang/releases/download/v#{version}/FixLang-#{version}-arm64.dmg"
   name "FixLang"
